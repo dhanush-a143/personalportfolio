@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhanush A | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="https://unpkg.com/@motionone/dom@10.12.0/dist/motionone.dom.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        
+        .gradient-blur {
+            position: absolute;
+            width: 50vw;
+            height: 50vh;
+            filter: blur(90px);
+            opacity: 0.15;
+            z-index: -1;
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #3b82f6;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .social-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Right-side social column */
+        .social-vertical a i {
+            width: 28px;
+            height: 28px;
+        }
+
+        .social-vertical a span { color: #cbd5e1; }
+
+        @media (max-width: 768px) {
+            .social-vertical { display: none; }
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-3px);
+        }
+        
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        
+        .three-container {
+            width: 100%;
+            height: 300px;
+            position: relative;
+        }
+        
+        .project-card {
+            transition: all 0.3s ease;
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .skill-item {
+            transition: all 0.3s ease;
+        }
+        
+        .skill-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .contact-input {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .contact-input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Certifications marquee (right-to-left looping) */
+        .cert-marquee-wrapper {
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+        }
+
+        .cert-marquee {
+            display: inline-flex;
+            gap: 1.5rem;
+            white-space: nowrap;
+            will-change: transform;
+            animation: cert-scroll 30s linear infinite;
+            padding-bottom: 0.5rem;
+        }
+
+        /* removed hover pause so it never stops */
+
+        .cert-card {
+            min-width: 260px;
+            flex: 0 0 auto;
+        }
+
+        @keyframes cert-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Particle Background -->
+    <div id="particles-js"></div>
+    
+    <!-- Gradient Blurs -->
+    <div class="gradient-blur bg-blue-500 top-0 left-0"></div>
+    <div class="gradient-blur bg-purple-500 bottom-0 right-0"></div>
+    
+    <!-- Navigation -->
+    <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+        <a href="#" class="text-2xl font-bold text-white">Dhanush A</a>
+        <!-- Desktop menu -->
+        <div class="hidden md:flex space-x-8">
+            <a href="#" class="nav-link text-white">Home</a>
+            <a href="#about" class="nav-link text-gray-300 hover:text-white">About</a>
+            <a href="#education" class="nav-link text-gray-300 hover:text-white">Education</a>
+            <a href="#skills" class="nav-link text-gray-300 hover:text-white">Skills</a>
+            <a href="#projects" class="nav-link text-gray-300 hover:text-white">Technical Experience</a>
+            <a href="#internship" class="nav-link text-gray-300 hover:text-white">Internship</a>
+            <a href="#masterclass" class="nav-link text-gray-300 hover:text-white">Masterclass</a>
+            <a href="#achievements" class="nav-link text-gray-300 hover:text-white">Achievements</a>
+            <a href="#certifications" class="nav-link text-gray-300 hover:text-white">Certifications</a>
+            <a href="#contact" class="nav-link text-gray-300 hover:text-white">Contact</a>
+        </div>
+        <!-- Mobile menu button -->
+        <button id="menu-button" class="md:hidden text-white focus:outline-none">
+            <i data-feather="menu"></i>
+        </button>
+    </nav>
+
+    <!-- Right-side social column (fixed) -->
+    <div class="social-vertical hidden md:flex flex-col items-center fixed top-20 right-6 z-50">
+        <a href="https://github.com/dhanush-a143" target="_blank" class="mb-4 flex flex-col items-center text-gray-300 hover:text-blue-400">
+            <i data-feather="github"></i>
+            <span class="text-xs mt-1">GitHub</span>
+        </a>
+        <a href="https://www.linkedin.com/in/dhanush-allimuthu" target="_blank" class="mb-4 flex flex-col items-center text-gray-300 hover:text-blue-400">
+            <i data-feather="linkedin"></i>
+            <span class="text-xs mt-1">LinkedIn</span>
+        </a>
+        <a href="mailto:dhanush7772k@gmail.com" class="mb-4 flex flex-col items-center text-gray-300 hover:text-blue-400">
+            <i data-feather="mail"></i>
+            <span class="text-xs mt-1">Email</span>
+        </a>
+        <a href="https://wa.me/919342199197" target="_blank" class="mb-4 flex flex-col items-center text-gray-300 hover:text-blue-400">
+            <i data-feather="phone"></i>
+            <span class="text-xs mt-1">WhatsApp</span>
+        </a>
+        <a href="https://dhanush9342.neocities.org/index%202" target="_blank" class="mb-2 flex flex-col items-center text-gray-300 hover:text-blue-400">
+            <i data-feather="globe"></i>
+            <span class="text-xs mt-1">Website</span>
+        </a>
+    </div>
+
+    <!-- Mobile Navigation Menu -->
+    <div id="mobile-menu" class="md:hidden px-6 pb-4 space-y-2 hidden">
+        <a href="#" class="block nav-link text-white">Home</a>
+        <a href="#about" class="block nav-link text-gray-300 hover:text-white">About</a>
+        <a href="#education" class="block nav-link text-gray-300 hover:text-white">Education</a>
+        <a href="#skills" class="block nav-link text-gray-300 hover:text-white">Skills</a>
+        <a href="#projects" class="block nav-link text-gray-300 hover:text-white">Technical Experience</a>
+        <a href="#internship" class="block nav-link text-gray-300 hover:text-white">Internship</a>
+        <a href="#masterclass" class="block nav-link text-gray-300 hover:text-white">Masterclass</a>
+        <a href="#achievements" class="block nav-link text-gray-300 hover:text-white">Achievements</a>
+        <a href="#certifications" class="block nav-link text-gray-300 hover:text-white">Certifications</a>
+        <a href="#contact" class="block nav-link text-gray-300 hover:text-white">Contact</a>
+    </div>
+    
+    <!-- Hero Section (Home) -->
+    <section id="home" class="container mx-auto px-6 py-20 flex flex-col md:flex-row items-center">
+        <div class="md:w-1/2 mb-10 md:mb-0 hero-text" data-aos="fade-right">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">
+                Hi, I'm <span class="text-blue-400">Dhanush</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-4">
+                Cloud Engineer / Full Stack Developer
+            </p>
+            <p class="text-gray-300 mb-8 max-w-xl">
+                Enthusiastic and versatile Cloud Engineer with a passion for building scalable cloud infrastructure and deploying secure,
+                high-performance applications. Skilled in collaborating with cross-functional teams to deliver robust cloud-based solutions.
+                Eager to contribute to innovative projects and leverage my cloud and DevOps skills to drive digital transformation and
+                operational efficiency.
+            </p>
+            <div class="flex space-x-4">
+                <a href="#contact" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-lg font-medium transition duration-300">
+                    Contact Me
+                </a>
+            </div>
+            
+        </div>
+        <div class="md:w-1/2 three-container" data-aos="fade-left">
+            <!-- 3D Animation will be rendered here -->
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="container mx-auto px-6 py-20" data-aos="fade-up">
+        <h2 class="text-3xl font-bold mb-12 text-center">About Me</h2>
+        <div class="flex flex-col md:flex-row items-center">
+            <div class="md:w-1/3 mb-8 md:mb-0 flex justify-center">
+                <div class="w-64 h-64 rounded-full overflow-hidden border-4 border-blue-500">
+                    <img src="/photo.jpg" alt="Profile" class="w-full h-full object-cover">
+                </div>
+            </div>
+            <div class="md:w-2/3 md:pl-12">
+                <p class="text-lg mb-4">
+                    I'm a Cloud Engineer and aspiring Full Stack Developer currently pursuing
+                    <strong>B.E. Computer Science Engineering (2022 – 2026)</strong> at
+                    <strong>The Kavery Engineering College, Salem</strong>, with a current CGPA of <strong>8.03 / 10</strong>.
+                </p>
+                <p class="text-lg mb-4">
+                    I focus on building responsive web applications using HTML, CSS and JavaScript, while strengthening my
+                    cloud skills with AWS and core cloud computing fundamentals. I enjoy working on real-world projects that
+                    combine web development with cloud and DevOps practices.
+                </p>
+                <p class="text-lg mb-6">
+                    I have completed a 30-day <strong>Full Stack Development Masterclass</strong> at Novi Tech R&amp;D Pvt. Ltd.,
+                    where I worked on full stack technologies, deployment, and modern development workflows.
+                </p>
+                <div class="flex flex-wrap gap-3 mb-6">
+                    <span class="px-3 py-1 text-sm rounded-full bg-slate-800 border border-slate-600">
+                        Cloud &amp; DevOps Enthusiast
+                    </span>
+                    <span class="px-3 py-1 text-sm rounded-full bg-slate-800 border border-slate-600">
+                        Frontend Development
+                    </span>
+                    <span class="px-3 py-1 text-sm rounded-full bg-slate-800 border border-slate-600">
+                        Problem Solving
+                    </span>
+                </div>
+                <div class="flex flex-wrap gap-4">
+                    <!-- Download Resume with your Google Drive link -->
+                    <a href="https://drive.usercontent.google.com/uc?id=1McxCMOCMWkQrz-y2YkVVQ54rfXi0_DmU&export=download"
+                       target="_blank"
+                       class="px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-lg font-medium transition duration-300 flex items-center">
+                        <i data-feather="download" class="mr-2"></i> Download Resume
+                    </a>
+                    <a href="#masterclass"
+                       class="px-6 py-3 border border-gray-600 hover:border-blue-400 rounded-lg font-medium transition duration-300 flex items-center">
+                        <i data-feather="layers" class="mr-2"></i> View Masterclass
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section (moved up) -->
+    <section id="education" class="container mx-auto px-6 py-20" data-aos="fade-up">
+        <h2 class="text-3xl font-bold mb-12 text-center">Education</h2>
+        <div class="max-w-3xl mx-auto space-y-6">
+            <div class="p-6 rounded-lg bg-slate-800 border border-slate-700">
+                <h3 class="text-xl font-semibold">B.E. Computer Science Engineering</h3>
+                <p class="text-gray-300">The Kavery Engineering College, Salem, Tamil Nadu, India</p>
+                <p class="text-gray-400 text-sm mt-1">2022 – 2026 • CGPA: 8.03 / 10</p>
+            </div>
+
+            <div class="p-6 rounded-lg bg-slate-800 border border-slate-700">
+                <h3 class="text-xl font-semibold">HSC (12th Grade)</h3>
+                <p class="text-gray-300">GHSS Panankattur, Omalur, Salem, Tamil Nadu, India</p>
+                <p class="text-gray-400 text-sm mt-1">2022 • Percentage: 64%</p>
+            </div>
+
+            <div class="p-6 rounded-lg bg-slate-800 border border-slate-700">
+                <h3 class="text-xl font-semibold">SSLC (10th Grade)</h3>
+                <p class="text-gray-300">SIMS P Kalipatti, Omalur, Salem, Tamil Nadu, India</p>
+                <p class="text-gray-400 text-sm mt-1">2020 • Percentage: 71%</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section (after Education) -->
+    <section id="skills" class="container mx-auto px-6 py-20" data-aos="fade-up">
+        <h2 class="text-3xl font-bold mb-12 text-center">Skills</h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <!-- Programming Languages -->
+            <div class="skill-item p-6 rounded-lg bg-slate-800 text-center">
+                <div class="w-16 h-16 mx-auto mb-4 flex items-center justify-center bg-blue-900 rounded-full">
+                    <i data-feather="code" class="text-blue-300"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Languages</h3>
+                <ul class="text-gray-300 space-y-1">
+                    <li>JavaScript</li>
+                    <li>Python</li>
+                </ul>
+            </div>
+            
+            <!-- Web Technologies -->
+            <div class="skill-item p-6 rounded-lg bg-slate-800 text-center">
+                <div class="w-16 h-16 mx-auto mb-4 flex items-center justify-center bg-blue-900 rounded-full">
+                    <i data-feather="layout" class="text-blue-300"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Web Technologies</h3>
+                <ul class="text-gray-300 space-y-1">
+                    <li>HTML</li>
+                    <li>CSS</li>
+                </ul>
+            </div>
+            
+            <!-- Cloud & Platforms -->
+            <div class="skill-item p-6 rounded-lg bg-slate-800 text-center">
+                <div class="w-16 h-16 mx-auto mb-4 flex items-center justify-center bg-blue-900 rounded-full">
+                    <i data-feather="cloud" class="text-blue-300"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Cloud &amp; Platforms</h3>
+                <ul class="text-gray-300 space-y-1">
+                    <li>AWS</li>
+                    <li>Cloud Computing Fundamentals</li>
+                    <li>Git &amp; GitHub</li>
+                    <li>Visual Studio Code</li>
+                </ul>
+            </div>
+            
+            <!-- Tools -->
+            <div class="skill-item p-6 rounded-lg bg-slate-800 text-center">
+                <div class="w-16 h-16 mx-auto mb-4 flex items-center justify-center bg-blue-900 rounded-full">
+                    <i data-feather="tool" class="text-blue-300"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Tools</h3>
+                <ul class="text-gray-300 space-y-1">
+                    <li>MS Excel</li>
+                    <li>MS Word</li>
+                    <li>MS PowerPoint</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Experience (Projects) Section (moved after Skills) -->
+    <section id="projects" class="container mx-auto px-6 py-20" data-aos="fade-up">
+        <h2 class="text-3xl font-bold mb-12 text-center">Technical Experience</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Grocery Website -->
+            <div class="project-card rounded-lg p-6">
+                <div class="h-48 overflow-hidden rounded-lg mb-4">
+                    <img src="http://static.photos/technology/640x360/2" alt="Grocery Website" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold mb-2">Grocery Website</h3>
+                <p class="text-gray-300 mb-4">
+                    Lead developer for a responsive grocery e-commerce website using HTML, CSS, and JavaScript.
+                </p>
+                <ul class="text-gray-400 text-sm mb-4 list-disc list-inside space-y-1">
+                    <li>Implemented a clean, mobile-friendly layout with intuitive navigation and product categorization.</li>
+                    <li>Designed a "Shop Seasonal Produce" section and category showcase for improved user experience.</li>
+                    <li>Focused on responsive design principles to ensure cross-device compatibility.</li>
+                </ul>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="px-3 py-1 bg-blue-900 rounded-full text-sm">HTML</span>
+                    <span class="px-3 py-1 bg-blue-900 rounded-full text-sm">CSS</span>
+                    <span class="px-3 py-1 bg-blue-900 rounded-full text-sm">JavaScript</span>
+                </div>
+                <div class="flex space-x-3">
+                    <a href="https://dhanush9342.neocities.org/index%202" target="_blank" class="text-blue-400 hover:text-blue-300 flex items-center">
+                        <i data-feather="external-link" class="mr-1"></i> Live
+                    </a>
+                    <a href="https://github.com/dhanush-a143" target="_blank" class="text-blue-400 hover:text-blue-300 flex items-center">
+                        <i data-feather="github" class="mr-1"></i> Code
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Online Course Reservation System -->
+            <div class="project-card rounded-lg p-6">
+                <div class="h-48 overflow-hidden rounded-lg mb-4">
+                    <img src="http://static.photos/technology/640x360/3" alt="Online Course Reservation System" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold mb-2">Online Course Reservation System</h3>
+                <p class="text-gray-300 mb-4">
+                    Responsive front-end interface for an online course registration system using HTML, CSS, and JavaScript.
+                </p>
+                <ul class="text-gray-400 text-sm mb-4 list-disc list-inside space-y-1">
+                    <li>Developed an intuitive booking system for online course registration.</li>
+                    <li>Implemented interactive UI elements for enhanced user engagement.</li>
+                    <li>Designed user-friendly forms and basic validation for course enrollment.</li>
+                </ul>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="px-3 py-1 bg-blue-900 rounded-full text-sm">HTML</span>
+                    <span class="px-3 py-1 bg-blue-900 rounded-full text-sm">CSS</span>
+                    <span class="px-3 py-1 bg-blue-900 rounded-full text-sm">JavaScript</span>
+                </div>
+                <div class="flex space-x-3">
+                    <a href="#" class="text-blue-400 hover:text-blue-300 flex items-center">
+                        <i data-feather="external-link" class="mr-1"></i> Live
+                    </a>
+                    <a href="https://github.com/dhanush-a143" target="_blank" class="text-blue-400 hover:text-blue-300 flex items-center">
+                        <i data-feather="github" class="mr-1"></i> Code
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Portfolio Website -->
+            <div class="project-card rounded-lg p-6">
+                <div class="h-48 overflow-hidden rounded-lg mb-4">
+                    <img src="http://static.photos/technology/640x360/4" alt="Portfolio Website" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold mb-2">Personal Portfolio Website</h3>
+                <p class="text-gray-300 mb-4">
+                    Responsive portfolio website showcasing my cloud, web development skills, projects and achievements.
+                </p>
+                <ul class="text-gray-400 text-sm mb-4 list-disc list-inside space-y-1">
+                    <li>Includes smooth scrolling, animations and interactive sections.</li>
+                    <li>Highlights education, technical experience, masterclass and certifications.</li>
+                </ul>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="px-3 py-1 bg-blue-900 rounded-full text-sm">HTML</span>
+                    <span class="px-3 py-1 bg-blue-900 rounded-full text-sm">CSS</span>
+                    <span class="px-3 py-1 bg-blue-900 rounded-full text-sm">JavaScript</span>
+                </div>
+                <div class="flex space-x-3">
+                    <a href="https://dhanush9342.neocities.org/index%202" target="_blank" class="text-blue-400 hover:text-blue-300 flex items-center">
+                        <i data-feather="external-link" class="mr-1"></i> Live
+                    </a>
+                    <a href="https://github.com/dhanush-a143" target="_blank" class="text-blue-400 hover:text-blue-300 flex items-center">
+                        <i data-feather="github" class="mr-1"></i> Code
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Internship Section (after Technical Experience) -->
+    <section id="internship" class="container mx-auto px-6 py-12" data-aos="fade-up">
+        <h2 class="text-3xl font-bold mb-8 text-center">Internship</h2>
+        <div class="max-w-3xl mx-auto p-6 rounded-lg bg-slate-800 border border-slate-700">
+            <h3 class="text-xl font-semibold mb-2">JAVA Intern — Odugaatech Pvt.Ltd </h3>
+            <p class="text-gray-400 text-sm mb-4">
+                March 1 – March 15  2025
+            </p>
+            <p class="text-gray-300 mb-4">Completed a hands-on Java internship focused on core Java concepts, basic project development, and practical implementation of OOP principles.</p>
+            <a href="https://drive.google.com/file/d/1wHu3jZtYq_86r1DMq742ntVzx5s2RreK/view?usp=drivesdk" target="_blank" class="inline-flex items-center px-5 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg font-medium transition duration-300">
+                <i data-feather="award" class="mr-2"></i> View Internship Certificate
+            </a>
+        </div>
+    </section>
+
+    <!-- Masterclass Section -->
+    <section id="masterclass" class="container mx-auto px-6 py-20" data-aos="fade-up">
+        <h2 class="text-3xl font-bold mb-12 text-center">Masterclass</h2>
+        <div class="max-w-3xl mx-auto p-6 rounded-lg bg-slate-800 border border-slate-700">
+            <h3 class="text-xl font-semibold mb-1">
+                Full Stack Development Masterclass
+            </h3>
+            <p class="text-gray-300 mb-1">
+                Novi Tech R&amp;D Pvt. Ltd.
+            </p>
+            <p class="text-gray-400 text-sm mb-4">
+                April – May 2025
+            </p>
+            <ul class="text-gray-300 space-y-2 list-disc list-inside">
+                <li>Successfully completed a 30-day masterclass focusing on full stack development technologies.</li>
+                <li>Gained hands-on experience in both front-end and back-end technologies, enhancing skills in real-world application development.</li>
+                <li>Collaborated on project development, software deployment, and learned development best practices.</li>
+                <li>Strengthened understanding of full stack architecture and modern web development workflows.</li>
+            </ul>
+
+            <!-- Masterclass certificate link -->
+            <div class="mt-6">
+                <a href="https://drive.google.com/file/d/151HVH9zxvQo6CouTwCBEP0UIiJMLlaOG/view?usp=drivesdk"
+                   target="_blank"
+                   class="inline-flex items-center px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-lg font-medium transition duration-300">
+                    <i data-feather="award" class="mr-2"></i>
+                    View Masterclass Certificate
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="container mx-auto px-6 py-12" data-aos="fade-up">
+        <h2 class="text-3xl font-bold mb-8 text-center">Achievements</h2>
+        <div class="max-w-3xl mx-auto p-6 rounded-lg bg-slate-800 border border-slate-700">
+            <h3 class="text-xl font-semibold mb-2">Infosys Foundation Finishing School Program</h3>
+            <p class="text-gray-300 mb-4">Completed the Infosys Foundation Finishing School Program with <strong>A+ grade</strong>, gaining strong skills in Python web development, backend fundamentals, and employability training.</p>
+            <a href="https://drive.google.com/file/d/1zLfe5Q4I7h-IcZuNguPglD9eJ7J2rBw1/view?usp=drivesdk" target="_blank" class="inline-flex items-center px-5 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg font-medium transition duration-300">
+                <i data-feather="award" class="mr-2"></i> View Certificate
+            </a>
+        </div>
+    </section>
+
+    <!-- Certifications Section (with marquee & links) -->
+    <section id="certifications" class="container mx-auto px-6 py-20" data-aos="fade-up">
+        <h2 class="text-3xl font-bold mb-12 text-center">Certifications</h2>
+
+        <div class="cert-marquee-wrapper max-w-5xl mx-auto">
+            <div id="cert-marquee" class="cert-marquee">
+                <!-- Introduction to Cloud Computing -->
+                <div class="cert-card p-5 rounded-lg bg-slate-800 border border-slate-700 shadow-sm">
+                    <h4 class="font-semibold mb-1">Introduction to Cloud Computing</h4>
+                    <p class="text-sm text-gray-400 mb-2">Infosys Springboard • July 2025</p>
+                    <a href="https://drive.google.com/file/d/1XJ4TwpyCCkmr4aDZk9K9TNOHHilFAfSD/view?usp=drivesdk"
+                       target="_blank"
+                       class="inline-flex items-center text-blue-400 text-sm hover:text-blue-300">
+                        <i data-feather="external-link" class="w-4 h-4 mr-1"></i>
+                        View Certificate
+                    </a>
+                </div>
+
+                <!-- AWS for Beginners -->
+                <div class="cert-card p-5 rounded-lg bg-slate-800 border border-slate-700 shadow-sm">
+                    <h4 class="font-semibold mb-1">AWS for Beginners</h4>
+                    <p class="text-sm text-gray-400 mb-2">Simplilearn • July 2025</p>
+                    <a href="https://drive.google.com/file/d/14Bvfya3R0MdhXwv_UBfmk33w52nx-VB_/view?usp=drivesdk"
+                       target="_blank"
+                       class="inline-flex items-center text-blue-400 text-sm hover:text-blue-300">
+                        <i data-feather="external-link" class="w-4 h-4 mr-1"></i>
+                        View Certificate
+                    </a>
+                </div>
+
+                <!-- Python Programming -->
+                <div class="cert-card p-5 rounded-lg bg-slate-800 border border-slate-700 shadow-sm">
+                    <h4 class="font-semibold mb-1">Python Programming</h4>
+                    <p class="text-sm text-gray-400 mb-2">Code Certification • July 2025</p>
+                    <a href="https://drive.google.com/file/d/1Z_fDLJYr5MS5rwcHbG4Qq9Mh7Fyz_mTw/view?usp=drivesdk"
+                       target="_blank"
+                       class="inline-flex items-center text-blue-400 text-sm hover:text-blue-300">
+                        <i data-feather="external-link" class="w-4 h-4 mr-1"></i>
+                        View Certificate
+                    </a>
+                </div>
+
+                <!-- Machine Learning -->
+                <div class="cert-card p-5 rounded-lg bg-slate-800 border border-slate-700 shadow-sm">
+                    <h4 class="font-semibold mb-1">Machine Learning</h4>
+                    <p class="text-sm text-gray-400 mb-2">Code Certification • July 2025</p>
+                    <a href="https://drive.google.com/file/d/1XFNA-twbbOF-fMNUwpANHElZ6x6yBgSk/view?usp=drivesdk"
+                       target="_blank"
+                       class="inline-flex items-center text-blue-400 text-sm hover:text-blue-300">
+                        <i data-feather="external-link" class="w-4 h-4 mr-1"></i>
+                        View Certificate
+                    </a>
+                </div>
+
+                <!-- Introduction to MS Excel -->
+                <div class="cert-card p-5 rounded-lg bg-slate-800 border border-slate-700 shadow-sm">
+                    <h4 class="font-semibold mb-1">Introduction to MS Excel</h4>
+                    <p class="text-sm text-gray-400 mb-2">Microsoft • June 2025</p>
+                    <a href="https://drive.google.com/file/d/15GX6tlBz6XQCBOOe75BjOHzxN0qE5JGe/view?usp=drivesdk"
+                       target="_blank"
+                       class="inline-flex items-center text-blue-400 text-sm hover:text-blue-300">
+                        <i data-feather="external-link" class="w-4 h-4 mr-1"></i>
+                        View Certificate
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="container mx-auto px-6 py-20" data-aos="fade-up">
+        <h2 class="text-3xl font-bold mb-12 text-center">Get In Touch</h2>
+        <div class="max-w-2xl mx-auto">
+            <div class="mb-8 text-center">
+                <p class="text-gray-300 mb-1">
+                    <strong>Phone:</strong> +91 93421 99197
+                </p>
+                <p class="text-gray-300 mb-1">
+                    <strong>Email:</strong> <a href="mailto:dhanush7772k@gmail.com" class="text-blue-400 hover:text-blue-300">dhanush7772k@gmail.com</a>
+                </p>
+                <p class="text-gray-300">
+                    <strong>Location:</strong> Salem, Tamil Nadu, India
+                </p>
+            </div>
+
+            <form id="contact-form" class="space-y-6">
+                <div>
+                    <label for="name" class="block mb-2 text-sm font-medium">Your Name</label>
+                    <input type="text" id="name" class="contact-input w-full px-4 py-3 rounded-lg focus:outline-none">
+                </div>
+                <div>
+                    <label for="email" class="block mb-2 text-sm font-medium">Your Email</label>
+                    <input type="email" id="email" class="contact-input w-full px-4 py-3 rounded-lg focus:outline-none">
+                </div>
+                <div>
+                    <label for="message" class="block mb-2 text-sm font-medium">Your Message</label>
+                    <textarea id="message" rows="5" class="contact-input w-full px-4 py-3 rounded-lg focus:outline-none"></textarea>
+                </div>
+                <button id="contact-submit" type="submit" class="w-full px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-lg font-medium transition duration-300">
+                    Send Message
+                </button>
+            </form>
+            
+            <div class="mt-12 text-center">
+                <h3 class="text-xl font-bold mb-4">Or find me on</h3>
+                <div class="flex justify-center space-x-6">
+                    <a href="https://github.com/dhanush-a143" target="_blank" class="social-icon text-gray-300 hover:text-blue-400">
+                        <i data-feather="github"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/dhanush-allimuthu" target="_blank" class="social-icon text-gray-300 hover:text-blue-400">
+                        <i data-feather="linkedin"></i>
+                    </a>
+                    <a href="https://dhanush9342.neocities.org/index%202" target="_blank" class="social-icon text-gray-300 hover:text-blue-400">
+                        <i data-feather="globe"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-slate-900 py-8">
+        <div class="container mx-auto px-6 text-center text-gray-400 text-sm">
+            <p>&copy; 2025 Dhanush A. All rights reserved.</p>
+            <p class="mt-2">
+                I hereby declare that the information shown here is true and correct to the best of my knowledge.
+            </p>
+        </div>
+    </footer>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({ duration: 800, easing: 'ease-in-out', once: true });
+        // Initialize Feather Icons
+        feather.replace();
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Duplicate the certifications inside marquee for a seamless right-to-left loop
+            const certMarquee = document.getElementById('cert-marquee');
+            if (certMarquee) {
+                certMarquee.innerHTML = certMarquee.innerHTML + certMarquee.innerHTML; // duplicate
+            }
+
+            // Particles
+            if (window.particlesJS) {
+                particlesJS('particles-js', {
+                    "particles": { "number": { "value": 80, "density": { "enable": true, "value_area": 800 } }, "color": { "value": "#3b82f6" }, "shape": { "type": "circle" }, "opacity": { "value": 0.5 }, "size": { "value": 3, "random": true }, "line_linked": { "enable": true, "distance": 150, "color": "#3b82f6", "opacity": 0.4, "width": 1 }, "move": { "enable": true, "speed": 2, "direction": "none", "out_mode": "out" } }, "interactivity": { "detect_on": "canvas", "events": { "onhover": { "enable": true, "mode": "grab" }, "onclick": { "enable": true, "mode": "push" }, "resize": true }, "modes": { "grab": { "distance": 140, "line_linked": { "opacity": 1 } }, "bubble": { "distance": 400, "size": 40, "duration": 2, "opacity": 8, "speed": 3 }, "repulse": { "distance": 200, "duration": 0.4 }, "push": { "particles_nb": 4 }, "remove": { "particles_nb": 2 } } }, "retina_detect": true });
+            }
+
+            // Mobile nav toggle
+            const menuButton = document.getElementById('menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (menuButton && mobileMenu) {
+                menuButton.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+                mobileMenu.querySelectorAll('a').forEach(link => { link.addEventListener('click', () => { mobileMenu.classList.add('hidden'); }); });
+            }
+
+            // Three.js Animation
+            const threeContainer = document.querySelector('.three-container');
+            if (threeContainer && window.THREE) {
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(75, threeContainer.clientWidth / threeContainer.clientHeight, 0.1, 1000);
+                const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+                renderer.setSize(threeContainer.clientWidth, threeContainer.clientHeight);
+                threeContainer.appendChild(renderer.domElement);
+                const geometry = new THREE.BoxGeometry(2, 2, 2);
+                const material = new THREE.MeshBasicMaterial({ color: 0x3b82f6, wireframe: true });
+                const cube = new THREE.Mesh(geometry, material);
+                scene.add(cube);
+                camera.position.z = 5;
+                function animate() { requestAnimationFrame(animate); cube.rotation.x += 0.01; cube.rotation.y += 0.01; renderer.render(scene, camera); }
+                animate();
+                window.addEventListener('resize', () => { camera.aspect = threeContainer.clientWidth / threeContainer.clientHeight; camera.updateProjectionMatrix(); renderer.setSize(threeContainer.clientWidth, threeContainer.clientHeight); });
+            }
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const targetId = this.getAttribute('href');
+                    if (targetId && targetId.length > 1) {
+                        e.preventDefault();
+                        const el = document.querySelector(targetId);
+                        if (el) el.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+
+            // Motion One animations
+            const animateElements = () => {
+                motion.animate('.hero-text', { opacity: [0, 1], y: [20, 0] }, { duration: 0.8, easing: [0.17, 0.67, 0.83, 0.67] });
+                motion.animate('.project-card', { opacity: [0, 1], y: [30, 0] }, { duration: 0.6, delay: motion.stagger(0.1) });
+                motion.animate('.skill-item', { opacity: [0, 1], scale: [0.9, 1] }, { duration: 0.5, delay: motion.stagger(0.05) });
+            };
+            window.addEventListener('load', animateElements);
+
+            /* ================== EMAILJS (if used) ================== */
+            if (window.emailjs) {
+                try {
+                    emailjs.init('SGtoL6FGi7Wq7LIen');
+                    const form = document.getElementById('contact-form');
+                    const submitBtn = document.getElementById('contact-submit');
+                    if (form && submitBtn) {
+                        form.addEventListener('submit', function (e) {
+                            e.preventDefault();
+                            submitBtn.disabled = true; submitBtn.textContent = 'Sending...';
+                            emailjs.sendForm('service_85bmnlo', 'template_mvx53mx', '#contact-form')
+                                .then(function (response) { alert('Message sent successfully!'); form.reset(); })
+                                .catch(function (error) { alert('Sorry, something went wrong. Check console for details.'); console.error(error); })
+                                .finally(function () { submitBtn.disabled = false; submitBtn.textContent = 'Send Message'; });
+                        });
+                    }
+                } catch (err) { console.warn('EmailJS init failed or not loaded'); }
+            }
+        });
+    </script>
+</body>
+</html>
